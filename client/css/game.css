@@ -608,6 +608,20 @@
 
 /* ===== RESULT SCREEN OVERLAY ===== */
 
+#screen-result {
+  height: 100vh;
+  height: 100dvh;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 12px;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  -webkit-overflow-scrolling: touch;
+}
+
 .result-container {
   text-align: center;
   display: flex;
@@ -622,6 +636,7 @@
   width: 92%;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
   animation: slideUp var(--transition-slow);
+  margin: auto 0;
 }
 
 .result-trophy {
