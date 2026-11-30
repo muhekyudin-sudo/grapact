@@ -466,31 +466,34 @@ const GameManager = (() => {
     const initial = player.name.charAt(0).toUpperCase();
     const cards = player.cards || [];
     const chipDisplay = player.chips != null ? player.chips.toLocaleString() : '—';
-    const showSelfProfileBetweenCards = isSelf && cards.length > 1;
+    const showSelfProfileBesideCards = isSelf && cards.length > 1;
     const avatarMarkup = `
-      <div class="seat-avatar-container ${showSelfProfileBetweenCards ? 'seat-avatar-container-self' : ''}">
+      <div class="seat-avatar-container ${showSelfProfileBesideCards ? 'seat-avatar-container-self' : ''}">
         <div class="seat-avatar-wrap">
           <div class="seat-avatar">${initial}</div>
           ${player.isDealer ? '<div class="seat-dealer" title="Dealer Button">D</div>' : ''}
           ${isSB ? '<div class="seat-blind">SB</div>' : ''}
           ${isBB ? '<div class="seat-blind">BB</div>' : ''}
         </div>
-        ${showSelfProfileBetweenCards ? `<div class="seat-chips">🪙 ${chipDisplay}</div>` : ''}
+        ${showSelfProfileBesideCards ? `
+          <div class="seat-profile-details">
+            <div class="seat-name">${escapeHtml(player.name)}</div>
+            <div class="seat-chips">🪙 ${chipDisplay}</div>
+          </div>
+        ` : ''}
       </div>
     `;
-    const renderedCards = cards.map((card, index) => {
-      const profile = showSelfProfileBetweenCards && index === 1 ? avatarMarkup : '';
-      return `${profile}${renderCard(card)}`;
-    }).join('');
+    const renderedCards = cards.map(renderCard).join('');
 
     return `
       <div class="seat ${isCurrentTurn ? 'active-turn' : ''} ${player.folded ? 'folded' : ''} ${isSelf ? 'seat-self' : ''}" data-seat="${visualSeat}">
-        ${showSelfProfileBetweenCards ? '' : avatarMarkup}
-        <div class="seat-name">${escapeHtml(player.name)}</div>
-        ${showSelfProfileBetweenCards ? '' : `<div class="seat-chips">🪙 ${chipDisplay}</div>`}
+        ${showSelfProfileBesideCards ? '' : avatarMarkup}
+        ${showSelfProfileBesideCards ? '' : `<div class="seat-name">${escapeHtml(player.name)}</div>`}
+        ${showSelfProfileBesideCards ? '' : `<div class="seat-chips">🪙 ${chipDisplay}</div>`}
         ${cards.length > 0 ? `
           <div class="seat-cards ${isSelf ? 'seat-cards-self' : ''}">
             ${renderedCards}
+            ${showSelfProfileBesideCards ? avatarMarkup : ''}
           </div>
         ` : ''}
         ${player.currentBet > 0 ? `<div class="seat-bet">🪙 ${player.currentBet.toLocaleString()}</div>` : ''}
