@@ -884,13 +884,21 @@
   }
 
   .action-panel {
-    padding: 6px 12px 8px;
+    padding: 4px 10px 6px;
+  }
+
+  .action-buttons {
+    gap: 6px;
   }
 
   .btn-action {
-    min-height: 38px;
-    padding: 5px 8px;
-    font-size: 0.8rem;
+    min-height: 32px;
+    padding: 3px 6px;
+    font-size: 0.72rem;
+  }
+
+  .action-sub {
+    font-size: 0.62rem;
   }
 
   .quick-bets {
