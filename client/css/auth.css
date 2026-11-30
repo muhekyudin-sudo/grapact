@@ -6,7 +6,9 @@
   padding: 30px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
-  background: var(--bg-surface);
+  background:
+    linear-gradient(180deg, rgba(16, 23, 19, 0.62), rgba(16, 23, 19, 0.82)),
+    url("../assets/auth-card-photo.jpeg") center 44% / cover;
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
 }
 
