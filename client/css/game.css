@@ -966,7 +966,7 @@
 
 @media (max-height: 520px) and (orientation: landscape) {
   #screen-game .seat[data-seat="0"].seat-self {
-    top: 42%;
+    top: 66%;
   }
 
   .action-panel {
