@@ -84,6 +84,7 @@ const LobbyManager = (() => {
   }
 
   function onReconnectFailed(data) {
+    RoomChatManager.clearRoom();
     sessionStorage.removeItem('gp_current_room');
     currentRoom = null;
     currentPlayer = null;
@@ -254,6 +255,7 @@ const LobbyManager = (() => {
       socket.emit('room:leave');
     }
 
+    RoomChatManager.clearRoom();
     sessionStorage.removeItem('gp_current_room');
     currentRoom = null;
     currentPlayer = null;

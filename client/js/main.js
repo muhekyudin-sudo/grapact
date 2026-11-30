@@ -12,6 +12,7 @@ function initializeGame(user) {
   let savedChips = user.chips;
   const savedAvatarColor = localStorage.getItem('gp_player_avatar_color') || '#155C3B';
 
+  RoomChatManager.init(socket);
   LobbyManager.init(socket);
   GameManager.init(socket);
   VoiceChatManager.init(socket);

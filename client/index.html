@@ -333,11 +333,32 @@
   <div id="toast-container" class="toast-container"></div>
   <div id="voice-audio-container" class="voice-audio-container" aria-hidden="true"></div>
 
+  <button class="room-chat-toggle" id="room-chat-toggle" type="button" aria-expanded="false" aria-controls="room-chat-panel" hidden>
+    <span aria-hidden="true">💬</span>
+    <span>Chat</span>
+    <span class="room-chat-unread" id="room-chat-unread" hidden>0</span>
+  </button>
+  <section class="room-chat-panel" id="room-chat-panel" aria-label="Room live chat" hidden>
+    <header class="room-chat-header">
+      <div>
+        <h2>Live Chat</h2>
+        <span id="room-chat-room-id">Room</span>
+      </div>
+      <button class="room-chat-close" id="room-chat-close" type="button" aria-label="Tutup chat">×</button>
+    </header>
+    <div class="room-chat-messages" id="room-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <form class="room-chat-form" id="room-chat-form">
+      <input id="room-chat-input" type="text" maxlength="500" placeholder="Tulis pesan..." autocomplete="off" aria-label="Pesan chat">
+      <button class="btn btn-primary" type="submit">Kirim</button>
+    </form>
+  </section>
+
   <!-- Scripts -->
   <script src="/socket.io/socket.io.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/socket.js"></script>
+  <script src="js/chat.js"></script>
   <script src="js/voice.js"></script>
   <script src="js/lobby.js"></script>
   <script src="js/game.js"></script>

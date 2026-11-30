@@ -109,6 +109,7 @@ function setupRoomHandler(io, socket) {
       maxPlayers: 6,
       state: 'waiting', // waiting | playing
       gameEngine: null,
+      chatHistory: [],
       createdAt: Date.now()
     });
 
@@ -121,7 +122,8 @@ function setupRoomHandler(io, socket) {
     socket.emit('room:created', {
       roomId,
       player,
-      players: [player]
+      players: [player],
+      chatHistory: rooms.get(roomId).chatHistory
     });
   });
 
@@ -202,7 +204,8 @@ function setupRoomHandler(io, socket) {
     socket.emit('room:joined', {
       roomId: roomId.toUpperCase(),
       player,
-      players: room.players
+      players: room.players,
+      chatHistory: room.chatHistory
     });
 
     // Notify other players
@@ -253,6 +256,7 @@ function setupRoomHandler(io, socket) {
       roomId: roomId.toUpperCase(),
       player,
       players: room.players,
+      chatHistory: room.chatHistory,
       gameState: room.gameEngine ? room.gameEngine.getPlayerState(socket.id) : null
     });
 

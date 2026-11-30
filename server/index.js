@@ -51,6 +51,7 @@ app.use((error, req, res, next) => {
 const { setupRoomHandler } = require('./socket/roomHandler');
 const { setupGameHandler } = require('./socket/gameHandler');
 const { setupVoiceHandler } = require('./socket/voiceHandler');
+const { setupChatHandler } = require('./socket/chatHandler');
 
 io.use(async (socket, next) => {
   try {
@@ -74,6 +75,7 @@ io.on('connection', (socket) => {
   setupRoomHandler(io, socket);
   setupGameHandler(io, socket);
   setupVoiceHandler(io, socket);
+  setupChatHandler(io, socket);
 
   socket.on('disconnect', (reason) => {
     console.log(`[Socket] Player disconnected: ${socket.id} (${reason})`);
