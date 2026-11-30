@@ -1,0 +1,29 @@
+{
+  "name": "grapact-poker",
+  "version": "1.0.0",
+  "description": "Grapact Poker - Online Multiplayer Texas Hold'em",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test:auth": "node --test test-auth.js"
+  },
+  "keywords": [
+    "poker",
+    "texas-holdem",
+    "multiplayer",
+    "socket.io"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6",
+    "socket.io": "^4.8.4"
+  }
+}
