@@ -963,3 +963,23 @@
     gap: 6px;
   }
 }
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #screen-game .seat[data-seat="0"].seat-self {
+    top: 42%;
+  }
+
+  .action-panel {
+    padding: 4px 10px 6px;
+  }
+
+  .btn-action {
+    min-height: 32px;
+    padding: 3px 6px;
+    font-size: 0.72rem;
+  }
+
+  .action-sub {
+    font-size: 0.62rem;
+  }
+}
